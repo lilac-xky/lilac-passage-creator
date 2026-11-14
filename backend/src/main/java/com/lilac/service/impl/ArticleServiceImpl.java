@@ -148,7 +148,18 @@ public class ArticleServiceImpl extends ServiceImpl<ArticleMapper, Article> impl
         }
         article.setStatus(status.getValue());
         article.setErrorMessage(errorMessage);
-        this.updateById(article);
+
+        // ⚠️ 这里必须用 updateById(entity, false)（ignoreNulls = false），
+        //    不能用默认的 updateById(entity)。
+        //
+        // 原因（步骤 I1 集成测试发现）：MyBatis-Flex 的默认行为是
+        // **忽略 null 字段**，即 setErrorMessage(null) 不会生成
+        // "SET errorMessage = NULL"，旧值会留在库里。
+        //
+        // 影响场景：任务先失败（errorMessage="LLM 超时"），
+        // 重试后成功（errorMessage=null）—— 库里仍是上次的错误信息，
+        // 前端会继续显示一个已经不存在的错误。
+        this.updateById(article, false);
         log.info("文章状态已更新, taskId={}, status={}", taskId, status.getValue());
     }
 
