@@ -7,7 +7,7 @@
   <img alt="Spring Boot" src="https://img.shields.io/badge/Spring%20Boot-3.5.14-brightgreen">
   <img alt="Spring AI Alibaba" src="https://img.shields.io/badge/Spring%20AI%20Alibaba-1.1.0.0--RC2-orange">
   <img alt="Vue" src="https://img.shields.io/badge/Vue-3.5-42b883">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-123%20passed-success">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-132%20passed-success">
 </p>
 
 ---
@@ -283,7 +283,7 @@ mvn test
 ```
 
 ```
-Tests run: 123, Failures: 0, Errors: 0, Skipped: 0
+Tests run: 132, Failures: 0, Errors: 0, Skipped: 0
 ```
 
 | 测试类 | 用例数 | 覆盖 |
@@ -302,6 +302,7 @@ Tests run: 123, Failures: 0, Errors: 0, Skipped: 0
 | `BackendApplicationTests` | 1 | Spring 上下文加载（H2，无需外部服务） |
 | `SchemaEntityConsistencyTest` | 6 | 实体 ↔ 建表脚本一致性 |
 | `SchemaDriftTest` | 5 | `init.sql` ↔ `schema-test.sql` 防漂移 |
+| `QuotaRefundIdempotencyTest` | 9 | 配额退还幂等（含 20 线程并发） |
 
 > **集成测试不需要 MySQL / Redis / 任何 API Key** ——
 > 走 `application-test.yml` 的 H2 内存库 + `schema-test.sql`，
@@ -389,7 +390,7 @@ lilac-passage-creator/
 
 - **2026.06 ~ 08**：完成主体功能开发（标题/大纲/正文/配图全链路、支付、管理后台）
 - **2026.10 ~ 11**：系统性工程化重构
-  - 补充建表脚本与 CI（此前无任何自动化测试，测试数 19 → 123）
+  - 补充建表脚本与 CI（此前无任何自动化测试，测试数 19 → 132）
   - 补 test profile：H2 集成测试，CI 无需 MySQL/Redis 即可验证建表脚本
   - 修复存储型 XSS、CORS 全放开两项安全问题
   - 新增 LLM 输出 JSON 容错层，解析成功率 17% → 83%

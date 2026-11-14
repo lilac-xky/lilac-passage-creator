@@ -62,7 +62,7 @@ public class QuotaServiceImpl implements QuotaService {
             return;
         }
 
-        // 使用原子更新：UPDATE user SET quota = quota - 1 WHERE id = ? AND quota > 0
+        // 使用原子更新：UPDATE `user` SET `quota` = `quota` - 1 WHERE `id` = ? AND `quota` > 0
         // 通过影响行数判断是否成功，避免并发问题
         int affectedRows = userMapper.decrementQuota(user.getId());
 
@@ -85,7 +85,7 @@ public class QuotaServiceImpl implements QuotaService {
         }
 
         // 使用原子更新：检查与消费合并为一个原子操作
-        // UPDATE user SET quota = quota - 1 WHERE id = ? AND quota > 0
+        // UPDATE `user` SET `quota` = `quota` - 1 WHERE `id` = ? AND `quota` > 0
         int affectedRows = userMapper.decrementQuota(user.getId());
 
         if (affectedRows == 0) {
